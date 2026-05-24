@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Babie Jadło · Lubin — zapiekanki, tosty, hot-dogi, sałatki autorskie</title>
+<meta name="description" content="Babie Jadło w Lubinie. Wszystko od podstaw — zapiekanki, tosty, hot-dogi, pierogi i autorskie sałatki. ul. Tadeusza Kościuszki 7. Dowóz w całym Lubinie. -10% dla uczniów.">
+
+<link rel="icon" type="image/jpeg" href="img/zapiekanka.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Sans:wght@400;500;700&family=Caveat:wght@400;700&family=Anton&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream:        #f6ead4;
+    --cream-deep:   #ecdfc1;
+    --paper:        #fbf3df;
+    --ink:          #1c0f08;
+    --ink-soft:     #4a3324;
+    --burgund:      #b3322a;
+    --burgund-dark: #7a1d14;
+    --mustard:      #e1a432;
+    --olive:        #586b3a;
+    --rose:         #e5896e;
+    --hot:          #ff5128;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.55;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  @media (hover: none) { body { cursor: auto; } }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.10 0 0 0 0 0.07 0 0 0 0.15 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+
+  .display { font-family: 'Fraunces', serif; }
+  .script  { font-family: 'Caveat', cursive; }
+  .heavy   { font-family: 'Anton', sans-serif; letter-spacing: 0.01em; }
+
+  /* ───── CUSTOM CURSOR ───── */
+  .cursor-dot, .cursor-ring {
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 50%;
+    transition: transform .15s ease, width .25s, height .25s, background .2s, opacity .2s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-dot {
+    width: 8px; height: 8px;
+    background: var(--burgund);
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 2px solid var(--burgund);
+    opacity: 0.6;
+    transition: transform .2s ease-out, width .25s, height .25s, opacity .2s;
+  }
+  body.hovering .cursor-dot { width: 0; height: 0; }
+  body.hovering .cursor-ring {
+    width: 60px; height: 60px;
+    background: var(--burgund);
+    border-color: var(--burgund);
+    opacity: 1;
+    mix-blend-mode: difference;
+  }
+  body.text-hover .cursor-ring { width: 12px; height: 12px; background: var(--burgund); }
+  @media (hover: none) { .cursor-dot, .cursor-ring { display: none; } }
+
+  /* ───── PROGRESS BAR ───── */
+  .progress {
+    position: fixed; top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--burgund), var(--mustard), var(--hot));
+    z-index: 200;
+    width: 0%;
+    transition: width .1s linear;
+  }
+
+  /* ───── PRELOADER ───── */
+  .preloader {
+    position: fixed; inset: 0;
+    background: var(--ink);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .preloader.gone {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-100%);
+    transition: transform 1s cubic-bezier(0.86, 0, 0.07, 1), opacity .8s;
+  }
+  .preloader-logo {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 12vw, 160px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 0.9;
+    text-align: center;
+    overflow: hidden;
+  }
+  .preloader-logo .word { display: block; overflow: hidden; }
+  .preloader-logo .word span {
+    display: inline-block;
+    animation: rise 1.2s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+    transform: translateY(110%);
+  }
+  .preloader-logo .word.b span { animation-delay: 0.1s; }
+  .preloader-logo .word.j span { animation-delay: 0.3s; font-style: italic; color: var(--mustard); }
+  @keyframes rise {
+    to { transform: translateY(0); }
+  }
+  .preloader-bar {
+    width: 200px;
+    height: 2px;
+    background: rgba(246,234,212,0.2);
+    margin-top: 40px;
+    overflow: hidden;
+    position: relative;
+  }
+  .preloader-bar::after {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    height: 100%; width: 100%;
+    background: var(--mustard);
+    transform: translateX(-100%);
+    animation: fill 1.6s 0.5s ease-out forwards;
+  }
+  @keyframes fill { to { transform: translateX(0); } }
+
+  /* ───── NAV ───── */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(246, 234, 212, 0.78);
+    border-bottom: 1px solid rgba(28,15,8,0.08);
+    transition: padding .3s, background .3s;
+  }
+  nav.scrolled {
+    background: rgba(246, 234, 212, 0.95);
+  }
+  .nav-inner {
+    max-width: 1400px; margin: 0 auto;
+    padding: 16px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+  }
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    display: flex; align-items: center; gap: 12px;
+    transition: transform .3s;
+  }
+  .brand:hover { transform: translateX(2px); }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--burgund);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(179,50,42,0.5); }
+    50% { box-shadow: 0 0 0 8px rgba(179,50,42,0); }
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: var(--ink-soft); text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    position: relative;
+    transition: color .2s;
+    padding: 4px 0;
+  }
+  .nav-links a::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    color: var(--burgund);
+    overflow: hidden;
+    width: 0;
+    transition: width .35s cubic-bezier(0.77, 0, 0.18, 1);
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: transparent; }
+  .nav-links a:hover::before { width: 100%; }
+
+  .nav-cta {
+    background: var(--ink); color: var(--cream);
+    padding: 12px 22px; border-radius: 999px;
+    text-decoration: none; font-size: 14px; font-weight: 600;
+    transition: all .3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .nav-cta::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--burgund);
+    z-index: -1;
+    transform: translateY(101%);
+    transition: transform .35s cubic-bezier(0.77, 0, 0.18, 1);
+  }
+  .nav-cta:hover { transform: translateY(-2px); }
+  .nav-cta:hover::after { transform: translateY(0); }
+
+  /* ───── HERO ───── */
+  .hero {
+    position: relative;
+    max-width: 1400px; margin: 0 auto;
+    padding: 60px 32px 100px;
+    z-index: 2;
+    min-height: 92vh;
+    display: flex; flex-direction: column; justify-content: center;
+    overflow: hidden;
+  }
+  /* OBRAZEK POP-ART W TLE — zajmuje ~75% sekcji od prawej */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: -20px; bottom: 0; left: 0;
+    background-image: url('img/hero-bg.jpg');
+    background-size: cover;
+    background-position: right calc(50% + var(--bg-y, 0px));
+    background-repeat: no-repeat;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(95deg,
+      transparent 0%,
+      transparent 22%,
+      rgba(0,0,0,0.35) 36%,
+      rgba(0,0,0,0.85) 50%,
+      black 65%);
+    mask-image: linear-gradient(95deg,
+      transparent 0%,
+      transparent 22%,
+      rgba(0,0,0,0.35) 36%,
+      rgba(0,0,0,0.85) 50%,
+      black 65%);
+    opacity: 0;
+    transform: scale(1.06);
+    animation: heroBgIn 1.8s 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+    will-change: transform, opacity;
+  }
+  @keyframes heroBgIn {
+    to { opacity: 1; transform: scale(1); }
+  }
+  /* FADE NA DOLE — żeby meta-info na dole było czytelne */
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 35%;
+    background: linear-gradient(to top,
+      var(--cream) 0%,
+      rgba(246,234,212,0.8) 50%,
+      transparent 100%);
+    z-index: 0;
+    pointer-events: none;
+  }
+  /* Wszystkie dzieci hero ponad obrazkiem */
+  .hero > * { position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.25em;
+    color: var(--burgund);
+    margin-bottom: 32px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp .8s 1.6s forwards;
+  }
+  .hero-tag::before {
+    content: ''; width: 40px; height: 1px; background: var(--burgund);
+    transform-origin: left;
+    animation: lineGrow 1s 1.8s forwards;
+    transform: scaleX(0);
+  }
+  @keyframes lineGrow { to { transform: scaleX(1); } }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(64px, 13vw, 220px);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(246,234,212,0.5);
+  }
+  .hero h1 .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.05em;
+  }
+  .hero h1 .line > span {
+    display: inline-block;
+    transform: translateY(105%);
+    animation: heroRise 1.2s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  }
+  .hero h1 .line.l1 span { animation-delay: 1.7s; }
+  .hero h1 .line.l2 span {
+    animation-delay: 1.9s;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--burgund);
+    transform: translateY(105%) translateX(8vw);
+  }
+  @keyframes heroRise {
+    to { transform: translateY(0) translateX(0); }
+  }
+  .hero h1 .line.l2 span:hover {
+    animation: wobble 0.6s ease-in-out;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: skew(0); }
+    25% { transform: skew(-3deg); }
+    75% { transform: skew(3deg); }
+  }
+
+  .hero-sub {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(28px, 4vw, 48px);
+    color: var(--ink-soft);
+    transform: rotate(-2deg);
+    transform-origin: left;
+    margin: 36px 0 48px;
+    max-width: 700px;
+    opacity: 0;
+    animation: fadeUp 1s 2.4s forwards;
+  }
+  .hero-sub em { color: var(--burgund); font-style: italic; }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s 2.6s forwards;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 18px 32px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600; font-size: 15px;
+    transition: all .35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  @media (hover: none) { .btn { cursor: pointer; } }
+  .btn-primary {
+    background: var(--burgund); color: var(--cream);
+    box-shadow: 0 8px 24px rgba(179,50,42,0.3);
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--ink);
+    transform: translateY(101%);
+    transition: transform .4s cubic-bezier(0.77, 0, 0.18, 1);
+    z-index: 0;
+  }
+  .btn-primary > * { position: relative; z-index: 1; }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(28,15,8,0.4);
+  }
+  .btn-primary:hover::before { transform: translateY(0); }
+
+  .btn-ghost {
+    background: transparent; color: var(--ink);
+    border-color: var(--ink);
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--cream); transform: translateY(-3px); }
+
+  .btn-arrow {
+    display: inline-block;
+    transition: transform .3s;
+  }
+  .btn:hover .btn-arrow { transform: translateX(6px) rotate(-10deg); }
+
+  /* hero meta */
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 48px;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(28,15,8,0.15);
+    opacity: 0;
+    animation: fadeUp 1s 2.8s forwards;
+  }
+  .meta-item .label {
+    font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.2em; color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .meta-item .value {
+    font-family: 'Fraunces', serif;
+    font-size: 18px; font-weight: 500;
+    line-height: 1.3;
+  }
+  .meta-item .value a { color: var(--ink); text-decoration: none; transition: color .2s; }
+  .meta-item .value a:hover { color: var(--burgund); }
+
+  /* hero floating shapes */
+  .float-shape {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    animation: fadeIn 1.5s 2.2s forwards;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .float-shape.s1 {
+    top: 80px; right: 32px;
+    width: 200px; height: 200px;
+    border: 3px solid var(--cream);
+    background: var(--burgund);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    color: var(--cream);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transform: rotate(-15deg);
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(28,15,8,0.35), 0 0 0 6px rgba(179,50,42,0.25);
+    animation: stampSpin 30s linear infinite, fadeIn 1.5s 2.2s forwards;
+  }
+  .float-shape.s1 .big {
+    font-size: 52px; display: block;
+    font-style: italic; line-height: 1;
+    margin: 6px 0;
+    letter-spacing: 0;
+    color: var(--mustard);
+    text-transform: none;
+  }
+  @keyframes stampSpin {
+    0% { transform: rotate(-15deg); }
+    100% { transform: rotate(345deg); }
+  }
+  .float-shape.s1 .text-content {
+    animation: stampSpinReverse 30s linear infinite;
+  }
+  @keyframes stampSpinReverse {
+    0% { transform: rotate(15deg); }
+    100% { transform: rotate(-345deg); }
+  }
+
+  /* scroll cue */
+  .scroll-cue {
+    position: absolute;
+    bottom: 30px; left: 32px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--ink-soft);
+    display: flex; align-items: center; gap: 12px;
+    opacity: 0;
+    animation: fadeIn 1s 3.2s forwards;
+  }
+  .scroll-cue::after {
+    content: '';
+    width: 60px; height: 1px;
+    background: var(--ink-soft);
+    animation: scrollLine 2s ease-in-out infinite;
+    transform-origin: left;
+  }
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleX(0.3); }
+    50% { transform: scaleX(1); }
+  }
+
+  /* ───── MARQUEE ───── */
+  .marquee {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 22px 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .marquee + .marquee {
+    background: var(--burgund);
+    transform: rotate(0);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: scroll 28s linear infinite;
+    white-space: nowrap;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-style: italic;
+    font-weight: 300;
+  }
+  .marquee + .marquee .marquee-track {
+    animation-direction: reverse;
+    animation-duration: 35s;
+    font-family: 'Anton', sans-serif;
+    font-style: normal;
+    text-transform: uppercase;
+    font-size: clamp(24px, 3vw, 36px);
+    letter-spacing: 0.04em;
+  }
+  .marquee-track span {
+    padding: 0 40px;
+    display: inline-flex; align-items: center; gap: 40px;
+  }
+  .marquee-track span::after {
+    content: '✦';
+    color: var(--mustard);
+    font-style: normal;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .marquee + .marquee .marquee-track span::after {
+    content: '⬢';
+    color: var(--mustard);
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+
+  /* ───── STATS STRIP ───── */
+  .stats {
+    background: var(--paper);
+    padding: 80px 32px;
+    border-bottom: 1px solid rgba(28,15,8,0.1);
+    position: relative;
+    z-index: 2;
+  }
+  .stats-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+  }
+  .stat {
+    text-align: left;
+    border-left: 3px solid var(--burgund);
+    padding-left: 24px;
+  }
+  .stat .num {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .stat .num em { color: var(--burgund); font-style: italic; }
+  .stat .desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  /* ───── ABOUT ───── */
+  .about {
+    max-width: 1400px; margin: 0 auto;
+    padding: 140px 32px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .about-text h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 36px;
+  }
+  .about-text h2 em {
+    color: var(--burgund);
+    font-style: italic;
+    position: relative;
+    display: inline-block;
+  }
+  .about-text h2 em::after {
+    content: '';
+    position: absolute;
+    bottom: 0.1em; left: -3%;
+    width: 106%; height: 12px;
+    background: var(--mustard);
+    z-index: -1;
+    opacity: 0.5;
+    transform: skew(-15deg);
+  }
+  .about-text p {
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+    max-width: 520px;
+  }
+  .about-text p:first-of-type::first-letter {
+    font-family: 'Fraunces', serif;
+    font-size: 80px;
+    float: left;
+    line-height: 0.85;
+    margin: 6px 12px 0 0;
+    color: var(--burgund);
+    font-weight: 600;
+    font-style: italic;
+  }
+  .signature {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    color: var(--burgund);
+    margin-top: 32px;
+    display: inline-block;
+    transform: rotate(-2deg);
+    border-bottom: 2px solid var(--burgund);
+    padding-bottom: 4px;
+  }
+
+  .about-visual {
+    position: relative;
+    aspect-ratio: 3/4;
+    perspective: 1200px;
+  }
+  .about-card {
+    width: 100%; height: 100%;
+    background: var(--paper);
+    border-radius: 200px 200px 16px 16px;
+    border: 1px solid rgba(28,15,8,0.1);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 16px 16px 0 var(--burgund), 0 30px 60px rgba(28,15,8,0.15);
+    transition: transform .6s cubic-bezier(0.215, 0.61, 0.355, 1);
+    transform-style: preserve-3d;
+  }
+  .about-visual svg {
+    width: 80%; height: auto;
+  }
+  .about-floating-tag {
+    position: absolute;
+    top: 30px; right: -20px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 16px 24px;
+    border-radius: 999px;
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    transform: rotate(8deg);
+    z-index: 2;
+    box-shadow: 0 8px 20px rgba(28,15,8,0.2);
+    animation: tagBob 4s ease-in-out infinite;
+  }
+  @keyframes tagBob {
+    0%, 100% { transform: rotate(8deg) translateY(0); }
+    50% { transform: rotate(6deg) translateY(-8px); }
+  }
+
+  /* ───── MENU ───── */
+  .menu-section {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 140px 32px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .menu-section::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--burgund) 0%, transparent 70%);
+    opacity: 0.5;
+    border-radius: 50%;
+    animation: float 12s ease-in-out infinite;
+  }
+  .menu-section::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, var(--mustard) 0%, transparent 70%);
+    opacity: 0.3;
+    border-radius: 50%;
+    animation: float 15s ease-in-out infinite reverse;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(-30px, 30px); }
+  }
+  .menu-inner {
+    max-width: 1400px; margin: 0 auto;
+    position: relative;
+  }
+  .menu-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 100px;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .menu-header .menu-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--mustard);
+    margin-bottom: 24px;
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+  .menu-header .menu-label::before {
+    content: ''; width: 40px; height: 1px; background: var(--mustard);
+  }
+  .menu-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(56px, 9vw, 140px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+  .menu-header h2 em {
+    font-style: italic;
+    color: var(--mustard);
+    display: inline-block;
+  }
+  .menu-header .menu-note {
+    max-width: 360px;
+    font-size: 16px;
+    color: rgba(246,234,212,0.7);
+    border-left: 2px solid var(--mustard);
+    padding-left: 20px;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0;
+  }
+
+  /* MAPA */
+  .map-wrap {
+    margin-top: 48px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(28,15,8,0.15);
+    box-shadow: 0 12px 30px rgba(28,15,8,0.1);
+    position: relative;
+    background: var(--paper);
+  }
+  .map-wrap iframe {
+    display: block; width: 100%; height: 360px;
+    border: 0;
+    filter: sepia(0.1) saturate(1.1);
+    transition: filter .4s;
+  }
+  .map-wrap:hover iframe { filter: sepia(0) saturate(1.15); }
+  .map-pin {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: var(--burgund);
+    color: var(--cream);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(179,50,42,0.4);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .map-pin::before {
+    content: '📍';
+    font-size: 14px;
+  }
+  .menu-card {
+    padding: 56px 40px 48px;
+    border: 1px solid rgba(246,234,212,0.12);
+    margin: -1px 0 0 -1px;
+    position: relative;
+    transition: all .5s cubic-bezier(0.215, 0.61, 0.355, 1);
+    cursor: none;
+    overflow: hidden;
+  }
+  @media (hover: none) { .menu-card { cursor: default; } }
+  .menu-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--burgund), var(--burgund-dark));
+    opacity: 0;
+    transition: opacity .5s;
+    z-index: 0;
+  }
+  .menu-card > * { position: relative; z-index: 1; }
+  .menu-card:hover {
+    transform: translateY(-12px);
+  }
+  .menu-card:hover::before { opacity: 1; }
+  .menu-card .card-photo {
+    width: 100%;
+    aspect-ratio: 16/11;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    background: rgba(246,234,212,0.06);
+    transition: transform .5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    border: 1px solid rgba(246,234,212,0.08);
+  }
+  .menu-card .card-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .9s cubic-bezier(0.215, 0.61, 0.355, 1), filter .5s;
+    filter: saturate(1.05);
+  }
+  .menu-card:hover .card-photo { transform: rotate(-1.5deg); }
+  .menu-card:hover .card-photo img { transform: scale(1.08); filter: saturate(1.2); }
+  .menu-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .menu-card .number {
+    position: absolute;
+    top: 28px; right: 32px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: rgba(246,234,212,0.3);
+    font-size: 22px;
+    z-index: 1;
+    transition: color .4s, transform .4s;
+  }
+  .menu-card:hover .number {
+    color: rgba(246,234,212,0.6);
+    transform: scale(1.2) rotate(-10deg);
+  }
+  .menu-card p {
+    color: rgba(246,234,212,0.75);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .menu-card .tag {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: 'Caveat', cursive;
+    color: var(--rose);
+    font-size: 22px;
+    transition: color .3s, transform .3s;
+  }
+  .menu-card:hover .tag {
+    color: var(--mustard);
+    transform: rotate(-3deg);
+  }
+  .menu-card .arrow {
+    position: absolute;
+    bottom: 32px; right: 32px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(246,234,212,0.1);
+    display: flex; align-items: center; justify-content: center;
+    transition: all .4s;
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  .menu-card:hover .arrow {
+    opacity: 1;
+    transform: translateX(0);
+    background: var(--mustard);
+    color: var(--ink);
+  }
+
+  /* ───── GALLERY (ilustracje) ───── */
+  .gallery {
+    padding: 100px 0;
+    overflow: hidden;
+    background: var(--cream);
+    position: relative;
+    z-index: 2;
+  }
+  .gallery-header {
+    max-width: 1400px; margin: 0 auto 60px;
+    padding: 0 32px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .gallery-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .gallery-header h2 em { font-style: italic; color: var(--burgund); }
+
+  .gallery-track-wrap { overflow: hidden; }
+  .gallery-track {
+    display: flex; gap: 24px;
+    animation: galleryScroll 40s linear infinite;
+    width: max-content;
+    padding: 0 24px;
+  }
+  .gallery:hover .gallery-track { animation-play-state: paused; }
+  @keyframes galleryScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .gallery-item {
+    width: 320px; height: 400px;
+    background: var(--paper);
+    border-radius: 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(28,15,8,0.08);
+    transition: transform .4s, box-shadow .4s;
+    border: 1px solid rgba(28,15,8,0.06);
+  }
+  .gallery-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(28,15,8,0.15);
+  }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item .caption {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    background: rgba(28,15,8,0.85);
+    color: var(--cream);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    backdrop-filter: blur(8px);
+    z-index: 2;
+  }
+
+  /* ───── PROCESS ───── */
+  .process {
+    padding: 140px 32px;
+    background: var(--paper);
+    position: relative;
+    z-index: 2;
+  }
+  .process-inner {
+    max-width: 1400px; margin: 0 auto;
+  }
+  .process-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .process-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+  .process-header h2 em { font-style: italic; color: var(--burgund); }
+  .process-header p {
+    color: var(--ink-soft);
+    font-size: 17px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+    position: relative;
+  }
+  .process-step {
+    text-align: center;
+    position: relative;
+    padding: 32px 20px;
+  }
+  .process-step .step-num {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--cream-deep);
+    border: 2px solid var(--ink);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 32px; font-weight: 500;
+    font-style: italic;
+    margin-bottom: 24px;
+    transition: all .4s;
+  }
+  .process-step:hover .step-num {
+    background: var(--burgund);
+    color: var(--cream);
+    transform: rotate(15deg) scale(1.1);
+  }
+  .process-step h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .process-step p {
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+
+  /* ───── TESTIMONIALS ───── */
+  .testimonials {
+    padding: 140px 32px;
+    background: var(--cream);
+    position: relative;
+    z-index: 2;
+  }
+  .test-inner {
+    max-width: 1400px; margin: 0 auto;
+  }
+  .test-header {
+    margin-bottom: 80px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .test-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .test-header h2 em { font-style: italic; color: var(--burgund); }
+  .test-stars {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 18px;
+  }
+  .test-stars .stars { color: var(--mustard); letter-spacing: 4px; font-size: 22px; }
+
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .test-card {
+    background: var(--paper);
+    padding: 36px;
+    border-radius: 16px;
+    border: 1px solid rgba(28,15,8,0.08);
+    position: relative;
+    transition: all .4s;
+  }
+  .test-card:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    box-shadow: 0 16px 40px rgba(28,15,8,0.12);
+    border-color: var(--burgund);
+  }
+  .test-card .quote-mark {
+    font-family: 'Fraunces', serif;
+    font-size: 80px;
+    line-height: 0.5;
+    color: var(--burgund);
+    opacity: 0.3;
+    margin-bottom: -20px;
+  }
+  .test-card .stars {
+    color: var(--mustard);
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+    font-size: 16px;
+  }
+  .test-card p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 24px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .test-card .author {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .test-card .author::before {
+    content: '';
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--burgund), var(--mustard));
+  }
+
+  /* ───── PROMO ───── */
+  .promo {
+    padding: 120px 32px;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    overflow: hidden;
+  }
+  .promo::before, .promo::after {
+    content: 'PROMOCJA · PROMOCJA · PROMOCJA · PROMOCJA · PROMOCJA · PROMOCJA · ';
+    position: absolute;
+    left: 0; right: 0;
+    font-family: 'Anton', sans-serif;
+    font-size: 14vw;
+    letter-spacing: 0.04em;
+    color: var(--burgund);
+    opacity: 0.06;
+    white-space: nowrap;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .promo::before { top: 20%; transform: rotate(-3deg); animation: slideX 25s linear infinite; }
+  .promo::after { bottom: 20%; transform: rotate(2deg); animation: slideX 25s linear infinite reverse; }
+  @keyframes slideX {
+    from { transform: translateX(0) rotate(-3deg); }
+    to { transform: translateX(-1000px) rotate(-3deg); }
+  }
+  .promo-inner {
+    max-width: 900px; margin: 0 auto;
+    background: var(--paper);
+    border: 2px dashed var(--burgund);
+    padding: 72px 40px;
+    border-radius: 24px;
+    position: relative;
+    transition: transform .4s;
+    z-index: 1;
+  }
+  .promo-inner:hover { transform: rotate(-1deg) scale(1.01); }
+  .promo-inner::before, .promo-inner::after {
+    content: '✂';
+    position: absolute;
+    color: var(--burgund);
+    font-size: 32px;
+  }
+  .promo-inner::before { top: -20px; left: 30px; }
+  .promo-inner::after { bottom: -20px; right: 30px; transform: scaleX(-1); }
+
+  .promo-tag {
+    font-family: 'Caveat', cursive;
+    color: var(--burgund);
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  .promo h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(56px, 10vw, 120px);
+    font-weight: 400;
+    line-height: 0.95;
+    margin-bottom: 32px;
+  }
+  .promo h2 .percent {
+    color: var(--burgund);
+    font-style: italic;
+    font-weight: 700;
+    display: inline-block;
+    animation: pulse-grow 2s ease-in-out infinite;
+  }
+  @keyframes pulse-grow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .promo p {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 560px;
+    margin: 0 auto 36px;
+  }
+
+  /* ───── VISIT ───── */
+  .visit {
+    padding: 140px 32px;
+    position: relative;
+    z-index: 2;
+    background: var(--cream);
+  }
+  .visit-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+  }
+  .visit h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+  .visit h2 em { color: var(--burgund); font-style: italic; }
+  .visit-lead {
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin-bottom: 48px;
+    max-width: 420px;
+  }
+  .info-block {
+    border-top: 1px solid rgba(28,15,8,0.15);
+    padding: 24px 0;
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    transition: padding-left .3s;
+  }
+  .info-block:hover { padding-left: 12px; }
+  .info-block:last-child { border-bottom: 1px solid rgba(28,15,8,0.15); }
+  .info-block .key {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    padding-top: 4px;
+  }
+  .info-block .val {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    line-height: 1.4;
+  }
+  .info-block .val a {
+    color: var(--ink); text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s, color .2s;
+  }
+  .info-block .val a:hover { border-color: var(--burgund); color: var(--burgund); }
+
+  .hours-list { list-style: none; font-size: 15px; }
+  .hours-list li {
+    display: flex; justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px dotted rgba(28,15,8,0.2);
+    font-family: 'DM Sans', sans-serif;
+    transition: padding-left .3s, color .3s;
+  }
+  .hours-list li:hover { padding-left: 8px; color: var(--burgund); }
+  .hours-list li.closed { color: var(--burgund); font-style: italic; opacity: 0.7; }
+  .hours-list li.today {
+    font-weight: 700;
+    background: linear-gradient(90deg, rgba(225,164,50,0.2), transparent);
+    padding-left: 12px;
+  }
+  .hours-list li.today::before {
+    content: '→ ';
+    color: var(--burgund);
+    margin-right: 4px;
+  }
+
+  .ps-box {
+    margin-top: 48px;
+    padding: 28px;
+    background: var(--paper);
+    border-left: 4px solid var(--mustard);
+    border-radius: 8px;
+    transition: transform .3s, border-color .3s;
+  }
+  .ps-box:hover { transform: translateX(8px); border-color: var(--burgund); }
+  .ps-box .ps-label {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    color: var(--burgund);
+    margin-bottom: 8px;
+  }
+  .ps-box p {
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  /* ───── FOOTER ───── */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 100px 32px 32px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .foot-inner {
+    max-width: 1400px; margin: 0 auto;
+    position: relative;
+  }
+  .foot-big {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(64px, 16vw, 260px);
+    font-weight: 300;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    margin-bottom: 60px;
+    border-bottom: 1px solid rgba(246,234,212,0.15);
+    padding-bottom: 50px;
+  }
+  .foot-big em { font-style: italic; color: var(--mustard); }
+  .foot-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    margin-bottom: 60px;
+  }
+  .foot-col h4 {
+    font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--mustard);
+    margin-bottom: 20px;
+  }
+  .foot-col p, .foot-col a {
+    color: rgba(246,234,212,0.8);
+    text-decoration: none;
+    font-size: 15px;
+    display: block;
+    line-height: 1.8;
+    transition: color .2s, transform .2s;
+  }
+  .foot-col a:hover { color: var(--mustard); transform: translateX(4px); }
+  .foot-bottom {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    font-size: 13px;
+    color: rgba(246,234,212,0.5);
+    border-top: 1px solid rgba(246,234,212,0.15);
+    padding-top: 32px;
+  }
+
+  /* reveal observer */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s, transform 1s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s, transform .8s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  .reveal-stagger.in > * { opacity: 1; transform: translateY(0); }
+  .reveal-stagger.in > *:nth-child(1) { transition-delay: 0s; }
+  .reveal-stagger.in > *:nth-child(2) { transition-delay: 0.12s; }
+  .reveal-stagger.in > *:nth-child(3) { transition-delay: 0.24s; }
+  .reveal-stagger.in > *:nth-child(4) { transition-delay: 0.36s; }
+  .reveal-stagger.in > *:nth-child(5) { transition-delay: 0.48s; }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 1024px) {
+    .about, .visit-inner { grid-template-columns: 1fr; gap: 60px; }
+  }
+  @media (max-width: 880px) {
+    .nav-links { display: none; }
+    .hero h1 .line.l2 span { transform: translateY(105%); }
+    @keyframes heroRise { to { transform: translateY(0); } }
+    .hero-meta { gap: 24px; }
+    .meta-item { flex-basis: calc(50% - 12px); }
+    .menu-header { flex-direction: column; align-items: flex-start; }
+    .test-header { flex-direction: column; align-items: flex-start; }
+    .gallery-item { width: 260px; height: 320px; }
+    body { cursor: auto; }
+    .cursor-dot, .cursor-ring { display: none; }
+    /* Hero - mocniejszy fade na mobile + obrazek bardziej w tle */
+    .hero::before {
+      -webkit-mask-image: linear-gradient(180deg,
+        rgba(0,0,0,0.35) 0%,
+        rgba(0,0,0,0.55) 40%,
+        rgba(246,234,212,0.9) 80%);
+      mask-image: linear-gradient(180deg,
+        rgba(0,0,0,0.35) 0%,
+        rgba(0,0,0,0.55) 40%,
+        rgba(246,234,212,0.9) 80%);
+      background-position: right center;
+      opacity: 0.55;
+    }
+    .float-shape.s1 {
+      width: 140px; height: 140px;
+      top: 60px; right: 16px;
+      font-size: 11px;
+    }
+    .float-shape.s1 .big { font-size: 36px; }
+  }
+
+  @media (max-width: 520px) {
+    .hero { padding: 40px 24px 80px; min-height: auto; }
+    .nav-inner { padding: 12px 20px; }
+    .nav-cta { padding: 10px 16px; font-size: 13px; }
+    .hero-actions { width: 100%; flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
+    .about, .menu-section, .promo, .visit, .process, .testimonials, .stats { padding: 80px 24px; }
+    .menu-card { padding: 40px 28px; }
+    .promo-inner { padding: 50px 24px; }
+    .scroll-cue { display: none; }
+    .meta-item { flex-basis: 100%; }
+  }
+
+  /* reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor-ring"></div>
+<div class="cursor-dot"></div>
+
+<!-- PROGRESS BAR -->
+<div class="progress" id="progress"></div>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-logo">
+    <div class="word b"><span>Babie</span></div>
+    <div class="word j"><span>Jadło</span></div>
+  </div>
+  <div class="preloader-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      Babie Jadło
+    </div>
+    <div class="nav-links">
+      <a href="#o-nas" data-text="O nas">O nas</a>
+      <a href="#menu" data-text="Menu">Menu</a>
+      <a href="#galeria" data-text="Galeria">Galeria</a>
+      <a href="#opinie" data-text="Opinie">Opinie</a>
+      <a href="#kontakt" data-text="Kontakt">Kontakt</a>
+    </div>
+    <a href="https://www.pyszne.pl/menu/babie-jadlo-szpakowa" target="_blank" rel="noopener" class="nav-cta">Zamów <span class="btn-arrow">→</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Lubin · Kościuszki 7 · od 2023</div>
+  <h1>
+    <span class="line l1"><span>Babie</span></span>
+    <span class="line l2"><span>Jadło</span></span>
+  </h1>
+  <p class="hero-sub">zapiekanki, tosty, hot-dogi, pierogi i autorskie sałatki <em>— wszystko od podstaw</em>, jak u babci, tylko z lepszym sosem.</p>
+
+  <div class="hero-actions">
+    <a href="#menu" class="btn btn-primary"><span>Zobacz menu</span> <span class="btn-arrow">→</span></a>
+    <a href="tel:797395937" class="btn btn-ghost">📞 797 395 937</a>
+  </div>
+
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="label">Adres</div>
+      <div class="value">Tadeusza Kościuszki 7<br>59-300 Lubin</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Otwarte dziś</div>
+      <div class="value" id="today-hours">9:30 — 18:00</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Dowóz</div>
+      <div class="value">Cały Lubin · Pyszne.pl</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Telefon</div>
+      <div class="value"><a href="tel:797395937">797 395 937</a></div>
+    </div>
+  </div>
+
+  <div class="float-shape s1">
+    <div class="text-content">
+      Dla uczniów<br>
+      <span class="big">-10%</span>
+      rabatu!
+    </div>
+  </div>
+
+  <div class="scroll-cue">scroll w dół</div>
+</section>
+
+<!-- MARQUEE 1 -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>zapiekanki</span><span>tosty</span><span>hot-dogi</span><span>pierogi ruskie</span><span>pierogi z mięsem</span><span>sałatki autorskie</span><span>własne sosy</span><span>dowóz w Lubinie</span>
+    <span>zapiekanki</span><span>tosty</span><span>hot-dogi</span><span>pierogi ruskie</span><span>pierogi z mięsem</span><span>sałatki autorskie</span><span>własne sosy</span><span>dowóz w Lubinie</span>
+  </div>
+</div>
+
+<!-- MARQUEE 2 -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>od podstaw</span><span>świeże składniki</span><span>domowy smak</span><span>Lubin</span><span>od 2023</span><span>z pasją</span>
+    <span>od podstaw</span><span>świeże składniki</span><span>domowy smak</span><span>Lubin</span><span>od 2023</span><span>z pasją</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-inner reveal-stagger">
+    <div class="stat">
+      <span class="num" data-count="2023" data-prefix="od ">od <em>2023</em></span>
+      <span class="desc">karmimy mieszkańców<br>Lubina od podstaw</span>
+    </div>
+    <div class="stat">
+      <span class="num"><em>5,0</em> ★</span>
+      <span class="desc">średnia z 354 opinii<br>w Google Maps</span>
+    </div>
+    <div class="stat">
+      <span class="num"><em>10%</em> mniej</span>
+      <span class="desc">rabat dla uczniów<br>za okazaniem legitymacji</span>
+    </div>
+    <div class="stat">
+      <span class="num"><em>5</em> kategorii</span>
+      <span class="desc">zapiekanki, tosty, hot-dogi,<br>pierogi i sałatki autorskie</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="o-nas">
+  <div class="about-text reveal">
+    <h2>Domowy smak<br><em>z charakterem</em>.</h2>
+    <p>Wszystko, co wychodzi z naszej kuchni, robimy sami od podstaw — od chrupiących bagietek na zapiekanki, przez aromatyczne pieczarki, po autorskie sosy, których nie znajdziecie nigdzie indziej w Lubinie.</p>
+    <p>Bo dobre jedzenie nie musi być skomplikowane. Musi być zrobione z głową, sercem i z dobrych składników. Tak po prostu — jak u babci, tylko trochę inaczej.</p>
+    <p>Wbiegnij na chwilę, zjedz na miejscu albo zamów na dowóz. My się wszystkim zajmiemy.</p>
+    <span class="signature">— Ida, właścicielka</span>
+  </div>
+  <div class="about-visual reveal">
+    <div class="about-floating-tag">domowo &amp; świeżo!</div>
+    <div class="about-card" id="aboutCard">
+      <svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="plateGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fbf3df"/>
+            <stop offset="100%" stop-color="#ecdfc1"/>
+          </radialGradient>
+        </defs>
+
+        <!-- cień talerza -->
+        <ellipse cx="150" cy="240" rx="135" ry="38" fill="#1c0f08" opacity="0.1"/>
+        <!-- talerz -->
+        <ellipse cx="150" cy="225" rx="130" ry="35" fill="url(#plateGrad)" stroke="#1c0f08" stroke-width="2"/>
+        <ellipse cx="150" cy="225" rx="115" ry="30" fill="none" stroke="#b3322a" stroke-width="1" stroke-dasharray="2 4" opacity="0.5"/>
+
+        <!-- bagietka (zapiekanka) -->
+        <g transform="translate(45, 150)">
+          <rect x="0" y="20" width="210" height="52" rx="26" fill="#d4a03a" stroke="#1c0f08" stroke-width="2"/>
+          <rect x="0" y="20" width="210" height="52" rx="26" fill="url(#breadGrad)"/>
+          <defs>
+            <linearGradient id="breadGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e1a432" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#7a5236" stop-opacity="0.3"/>
+            </linearGradient>
+          </defs>
+          <!-- ser ciągnący się -->
+          <path d="M 15 32 Q 25 16 35 32 Q 45 18 55 32 Q 65 14 75 32 Q 85 18 95 32 Q 105 14 115 32 Q 125 18 135 32 Q 145 14 155 32 Q 165 18 175 32 Q 185 14 195 32" fill="#f4d77a" stroke="#1c0f08" stroke-width="1.5"/>
+          <path d="M 15 32 Q 25 16 35 32 Q 45 18 55 32 Q 65 14 75 32 Q 85 18 95 32 Q 105 14 115 32 Q 125 18 135 32 Q 145 14 155 32 Q 165 18 175 32 Q 185 14 195 32" fill="none" stroke="#e1a432" stroke-width="0.8"/>
+
+          <!-- pieczarki -->
+          <g class="anim-mushroom">
+            <ellipse cx="40" cy="38" rx="8" ry="5" fill="#7a5236" stroke="#1c0f08" stroke-width="1.5"/>
+            <ellipse cx="80" cy="35" rx="7" ry="4" fill="#7a5236" stroke="#1c0f08" stroke-width="1.5"/>
+            <ellipse cx="125" cy="39" rx="8" ry="5" fill="#7a5236" stroke="#1c0f08" stroke-width="1.5"/>
+            <ellipse cx="170" cy="36" rx="7" ry="4" fill="#7a5236" stroke="#1c0f08" stroke-width="1.5"/>
+          </g>
+          <!-- zielenina -->
+          <path d="M 55 45 l 3 -8 l 3 8 z" fill="#586b3a"/>
+          <path d="M 105 47 l 3 -8 l 3 8 z" fill="#586b3a"/>
+          <path d="M 155 45 l 3 -8 l 3 8 z" fill="#586b3a"/>
+          <!-- pomidorki -->
+          <circle cx="100" cy="48" r="5" fill="#b3322a"/>
+          <circle cx="100" cy="46" r="1.5" fill="#e5896e" opacity="0.8"/>
+          <circle cx="145" cy="46" r="5" fill="#b3322a"/>
+          <circle cx="145" cy="44" r="1.5" fill="#e5896e" opacity="0.8"/>
+        </g>
+
+        <!-- para -->
+        <g opacity="0.4" stroke="#4a3324" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <path d="M 100 140 Q 95 120 100 100 Q 105 80 100 60">
+            <animate attributeName="opacity" values="0.2;0.6;0.2" dur="3s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 150 135 Q 145 115 150 95 Q 155 75 150 55">
+            <animate attributeName="opacity" values="0.4;0.7;0.4" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 200 140 Q 195 120 200 100 Q 205 80 200 60">
+            <animate attributeName="opacity" values="0.2;0.6;0.2" dur="3s" begin="1s" repeatCount="indefinite"/>
+          </path>
+        </g>
+
+        <!-- nóż i widelec -->
+        <g stroke="#1c0f08" stroke-width="2" fill="#ecdfc1">
+          <rect x="20" y="280" width="6" height="65" rx="2"/>
+          <path d="M 17 240 L 17 280 L 29 280 L 29 240 Z"/>
+          <rect x="274" y="280" width="6" height="65" rx="2"/>
+          <g>
+            <rect x="265" y="240" width="22" height="40" rx="2"/>
+            <line x1="271" y1="245" x2="271" y2="278" stroke-width="1.5"/>
+            <line x1="276" y1="245" x2="276" y2="278" stroke-width="1.5"/>
+            <line x1="281" y1="245" x2="281" y2="278" stroke-width="1.5"/>
+          </g>
+        </g>
+
+        <!-- gwiazdki -->
+        <g fill="#b3322a">
+          <text x="40" y="80" font-family="serif" font-size="20">✦</text>
+          <text x="245" y="100" font-family="serif" font-size="14">✦</text>
+          <text x="260" y="180" font-family="serif" font-size="18">✦</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-inner">
+    <div class="menu-header">
+      <div>
+        <span class="menu-label">Menu</span>
+        <h2 class="reveal">Co u nas <em>na talerzu</em></h2>
+      </div>
+      <p class="menu-note reveal">Wszystko świeże, robione na miejscu. Pełne menu, ceny i zamówienia online — kliknij „Zamów online" niżej, a my zajmiemy się resztą.</p>
+    </div>
+
+    <div class="menu-grid reveal-stagger">
+
+      <!-- Zapiekanka -->
+      <div class="menu-card">
+        <span class="number">01</span>
+        <div class="card-photo">
+          <img src="img/zapiekanka.jpg" alt="Zapiekanka Babie Jadło" loading="lazy">
+        </div>
+        <h3>Zapiekanki</h3>
+        <p>Chrupiąca bagietka, ciągnący się ser, aromatyczne pieczarki i pełna lista dodatków do wyboru. Klasyk, na którym znamy się od podstaw.</p>
+        <span class="tag">bestseller!</span>
+        <div class="arrow">→</div>
+      </div>
+
+      <!-- Hot dog -->
+      <div class="menu-card">
+        <span class="number">02</span>
+        <div class="card-photo">
+          <img src="img/hotdog.jpg" alt="Hot-dog Babie Jadło" loading="lazy">
+        </div>
+        <h3>Hot-dogi</h3>
+        <p>Klasyczne, w chrupiącej bułce, z naszymi sosami własnej receptury. Proste, ale robione tak, jak trzeba.</p>
+        <span class="tag">prawdziwy klasyk</span>
+        <div class="arrow">→</div>
+      </div>
+
+      <!-- Tosty -->
+      <div class="menu-card">
+        <span class="number">03</span>
+        <div class="card-photo">
+          <img src="img/tost.jpg" alt="Tost Babie Jadło" loading="lazy">
+        </div>
+        <h3>Tosty</h3>
+        <p>Złociste, chrupiące, pełne smaku. Dodatki do wyboru, ser zawsze ciągnący się tak, jak powinien.</p>
+        <span class="tag">na szybki głód</span>
+        <div class="arrow">→</div>
+      </div>
+
+      <!-- Pierogi -->
+      <div class="menu-card">
+        <span class="number">04</span>
+        <div class="card-photo">
+          <img src="img/pierogi.jpg" alt="Pierogi Babie Jadło" loading="lazy">
+        </div>
+        <h3>Pierogi</h3>
+        <p>Ruskie albo z mięsem, podane z aromatyczną, własną cebulką. Domowe, lepione i gotowane jak należy.</p>
+        <span class="tag">jak u babci</span>
+        <div class="arrow">→</div>
+      </div>
+
+      <!-- Sałatka -->
+      <div class="menu-card">
+        <span class="number">05</span>
+        <div class="card-photo">
+          <img src="img/salatka.jpg" alt="Sałatka autorska Babie Jadło" loading="lazy">
+        </div>
+        <h3>Sałatki autorskie</h3>
+        <p>Mix sałat, pomidor, papryka, kukurydza, pestki słonecznika lub dyni, kurczak, nasze sosy i ciemne pieczywo. Pełnowartościowy posiłek.</p>
+        <span class="tag">lekko i sycąco</span>
+        <div class="arrow">→</div>
+      </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 80px;" class="reveal">
+      <a href="https://www.pyszne.pl/menu/babie-jadlo-szpakowa" target="_blank" rel="noopener" class="btn btn-primary" style="background: var(--mustard); color: var(--ink); box-shadow: 0 8px 24px rgba(225,164,50,0.4);">
+        <span>Zamów online przez Pyszne.pl</span> <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="galeria">
+  <div class="gallery-header">
+    <h2 class="reveal">Z naszej <em>kuchni</em>.</h2>
+    <p class="reveal" style="max-width: 360px; color: var(--ink-soft);">Migawki z tego, co dzieje się u nas każdego dnia. Świeżo, prosto, smacznie.</p>
+  </div>
+  <div class="gallery-track-wrap">
+    <div class="gallery-track">
+      <!-- Set 1 -->
+      <div class="gallery-item">
+        <img src="img/grupa.jpg" alt="Cała ekipa z talerzami Babie Jadło" loading="lazy">
+        <span class="caption">U nas każdy znajdzie swoje</span>
+      </div>
+      <div class="gallery-item">
+        <img src="img/zapiekanka.jpg" alt="Zapiekanka z pieczarkami i serem" loading="lazy">
+        <span class="caption">Zapiekanka klasyczna</span>
+      </div>
+      <div class="gallery-item">
+        <img src="img/hotdog.jpg" alt="Hot-dog z prażoną cebulką" loading="lazy">
+        <span class="caption">Hot-dog z prażoną cebulką</span>
+      </div>
+      <div class="gallery-item">
+        <img src="img/pierogi.jpg" alt="Pierogi z cebulką" loading="lazy">
+        <span class="caption">Pierogi ze skwarkami</span>
+      </div>
+      <div class="gallery-item">
+        <img src="img/tost.jpg" alt="Tost grillowany" loading="lazy">
+        <span class="caption">Tost prosto z grilla</span>
+      </div>
+      <div class="gallery-item">
+        <img src="img/salatka.jpg" alt="Sałatka z kurczakiem i pestkami" loading="lazy">
+        <span class="caption">Sałatka autorska</span>
+      </div>
+
+      <!-- Set 2 (duplikat dla pętli) -->
+      <div class="gallery-item">
+        <img src="img/grupa.jpg" alt="Cała ekipa z talerzami Babie Jadło" loading="lazy">
+        <span class="caption">U nas każdy znajdzie swoje</span>
+      </div>
+      <div class="gallery-item">
+        <img src="img/zapiekanka.jpg" alt="Zapiekanka z pieczarkami i serem" loading="lazy">
+        <span class="caption">Zapiekanka klasyczna</span>
+      </div>
+      <div class="gallery-item">
+        <img src="img/hotdog.jpg" alt="Hot-dog z prażoną cebulką" loading="lazy">
+        <span class="caption">Hot-dog z prażoną cebulką</span>
+      </div>
+      <div class="gallery-item">
+        <img src="img/pierogi.jpg" alt="Pierogi z cebulką" loading="lazy">
+        <span class="caption">Pierogi ze skwarkami</span>
+      </div>
+      <div class="gallery-item">
+        <img src="img/tost.jpg" alt="Tost grillowany" loading="lazy">
+        <span class="caption">Tost prosto z grilla</span>
+      </div>
+      <div class="gallery-item">
+        <img src="img/salatka.jpg" alt="Sałatka z kurczakiem i pestkami" loading="lazy">
+        <span class="caption">Sałatka autorska</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="process-inner">
+    <div class="process-header">
+      <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--burgund); display: block; margin-bottom: 16px;" class="reveal">Jak to robimy</span>
+      <h2 class="reveal">Krok po <em>kroku</em></h2>
+      <p class="reveal">Cztery proste etapy między Tobą a Twoim ulubionym daniem.</p>
+    </div>
+    <div class="process-grid reveal-stagger">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <h3>Wybierasz</h3>
+        <p>Z naszego menu — online, telefonicznie albo na miejscu. Cztery kategorie, mnóstwo wariantów.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <h3>Przygotowujemy</h3>
+        <p>Od podstaw. Świeże składniki, autorskie sosy, ser, który się ciągnie tak, jak powinien.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <h3>Odbierasz</h3>
+        <p>Na miejscu albo dowozimy do Ciebie. Cały Lubin — i mamy nadzieję, że szybko.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <h3>Smakujesz</h3>
+        <p>I, jeśli wszystko poszło dobrze, wracasz po więcej. Bo na to liczymy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="opinie">
+  <div class="test-inner">
+    <div class="test-header">
+      <div>
+        <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--burgund); display: block; margin-bottom: 16px;" class="reveal">Opinie z Google Maps</span>
+        <h2 class="reveal">Smaczne <em>recenzje</em>.</h2>
+      </div>
+      <div class="test-stars reveal">
+        <span class="stars">★ ★ ★ ★ ★</span>
+        <span><strong>5,0</strong> · 354 opinii</span>
+      </div>
+    </div>
+    <div class="test-grid reveal-stagger">
+      <div class="test-card">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p>Pyszne jedzenie! Domowy „fastfood" robiony na świeżo i z sercem! Pani przygotowuje sosy sama, które oceniam 10/10. Pani bardzo miła, rozmowna i uśmiechnięta, doradza przy wyborze, ciężko się zdecydować, co zjeść, polecam… wszystko 🤤</p>
+        <div class="author">kaja zając · lokalny przewodnik</div>
+      </div>
+      <div class="test-card">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p>Serdecznie polecam to miejsce. Pyszny hot-dog, zapiekanka również — córka zadowolona, ja również. Pani bardzo pozytywna i uśmiechnięta, umiliła czas rozmową w oczekiwaniu na zamówienie.</p>
+        <div class="author">Mateusz · lokalny przewodnik</div>
+      </div>
+      <div class="test-card">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p>Zapiekanki lepszej człowiek nie mógł sobie wyobrazić. Właściciele przemili, najlepsze miejsce w Lubinie.</p>
+        <div class="author">kornii ii · lokalny przewodnik</div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 56px;" class="reveal">
+      <a href="https://www.google.com/maps/place/Babie+Jad%C5%82o/@51.401058,16.2092331,17z/data=!4m17!1m8!3m7!1s0x470f6fa23b8bcfd5:0xb819f9f219dbd822!2sBabie+Jad%C5%82o!8m2!3d51.401058!4d16.2092331!10e9!16s%2Fg%2F11vpfy00_g!3m7!1s0x470f6fa23b8bcfd5:0xb819f9f219dbd822!8m2!3d51.401058!4d16.2092331!9m1!1b1" target="_blank" rel="noopener" class="btn btn-ghost">
+        <span>Zobacz wszystkie 354 opinie</span> <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo" id="promocja">
+  <div class="promo-inner reveal">
+    <div class="promo-tag">specjalna okazja</div>
+    <h2>Dla uczniów<br><span class="percent">-10%</span></h2>
+    <p>Masz legitymację szkolną? Pokaż ją przy zamówieniu, a my zdejmiemy 10% z rachunku. Bez kombinowania, bez progu minimalnego — po prostu, bo lubimy młodzież.</p>
+    <a href="https://www.pyszne.pl/menu/babie-jadlo-szpakowa" target="_blank" rel="noopener" class="btn btn-primary"><span>Zobacz menu</span> <span class="btn-arrow">→</span></a>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="kontakt">
+  <div class="visit-inner">
+    <div class="reveal">
+      <h2>Wpadnij <em>do nas</em></h2>
+      <p class="visit-lead">Jesteśmy w Lubinie przy ulicy Tadeusza Kościuszki 7. Zamów na wynos, na dowóz albo zjedz na miejscu — jak Ci wygodniej.</p>
+
+      <div class="info-block">
+        <span class="key">Adres</span>
+        <span class="val">
+          <a href="https://www.google.com/maps/search/?api=1&query=Babie+Jad%C5%82o+Tadeusza+Ko%C5%9Bciuszki+7+Lubin" target="_blank" rel="noopener">
+            ul. Tadeusza Kościuszki 7<br>59-300 Lubin
+          </a>
+        </span>
+      </div>
+
+      <div class="info-block">
+        <span class="key">Telefon</span>
+        <span class="val"><a href="tel:797395937">797 395 937</a></span>
+      </div>
+
+      <div class="info-block">
+        <span class="key">Dostawa</span>
+        <span class="val">Cały Lubin · <a href="https://www.pyszne.pl/menu/babie-jadlo-szpakowa" target="_blank" rel="noopener">Pyszne.pl</a> lub telefonicznie</span>
+      </div>
+
+      <div class="info-block">
+        <span class="key">Social</span>
+        <span class="val">
+          <a href="https://www.facebook.com/BabieJadlo" target="_blank" rel="noopener">Facebook</a> ·
+          <a href="https://www.instagram.com/babie_jadlo/" target="_blank" rel="noopener">Instagram</a>
+        </span>
+      </div>
+
+      <div class="map-wrap">
+        <span class="map-pin">Kościuszki 7, Lubin</span>
+        <iframe
+          src="https://maps.google.com/maps?q=Tadeusza+Ko%C5%9Bciuszki+7+Lubin&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa - Babie Jadło, Kościuszki 7 Lubin"></iframe>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h2 style="font-size: clamp(36px, 5vw, 56px); margin-bottom: 32px;">Godziny.</h2>
+      <ul class="hours-list" id="hours-list">
+        <li data-day="1"><span>Poniedziałek</span><span>9:30 — 18:00</span></li>
+        <li data-day="2"><span>Wtorek</span><span>9:30 — 18:00</span></li>
+        <li data-day="3"><span>Środa</span><span>9:30 — 18:00</span></li>
+        <li data-day="4"><span>Czwartek</span><span>9:30 — 18:00</span></li>
+        <li data-day="5"><span>Piątek</span><span>9:30 — 18:00</span></li>
+        <li data-day="6"><span>Sobota</span><span>12:00 — 18:00</span></li>
+        <li class="closed" data-day="0"><span>Niedziela</span><span>zamknięte</span></li>
+      </ul>
+
+      <div class="ps-box">
+        <p class="ps-label">PS.</p>
+        <p>Organizujemy też mniejsze zamówienia firmowe i imprezowe — zadzwoń, chętnie pogadamy o szczegółach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-big">
+      Smacznego, <em>kochani.</em>
+    </div>
+
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h4>Lokal</h4>
+        <p>ul. Tadeusza Kościuszki 7<br>59-300 Lubin</p>
+        <a href="tel:797395937">797 395 937</a>
+      </div>
+      <div class="foot-col">
+        <h4>Godziny</h4>
+        <p>Pn — Pt: 9:30 — 18:00<br>Sob: 12:00 — 18:00<br>Nd: zamknięte</p>
+      </div>
+      <div class="foot-col">
+        <h4>Menu</h4>
+        <a href="#menu">Zapiekanki</a>
+        <a href="#menu">Tosty</a>
+        <a href="#menu">Hot-dogi</a>
+        <a href="#menu">Pierogi</a>
+        <a href="#menu">Sałatki autorskie</a>
+      </div>
+      <div class="foot-col">
+        <h4>Online</h4>
+        <a href="https://www.pyszne.pl/menu/babie-jadlo-szpakowa" target="_blank" rel="noopener">Pyszne.pl — zamów</a>
+        <a href="https://www.facebook.com/BabieJadlo" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/babie_jadlo/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Babie+Jad%C5%82o+Tadeusza+Ko%C5%9Bciuszki+7+Lubin" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© Babie Jadło · Ida Wanclik · Lubin</span>
+      <span>Robione od podstaw od 2023.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* PRELOADER */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('preloader').classList.add('gone');
+    }, 1800);
+  });
+
+  /* PROGRESS BAR */
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    progress.style.width = scrolled + '%';
+
+    // nav scrolled state
+    const nav = document.getElementById('nav');
+    if (h.scrollTop > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  /* CUSTOM CURSOR */
+  if (window.matchMedia('(hover: hover)').matches) {
+    const dot = document.querySelector('.cursor-dot');
+    const ring = document.querySelector('.cursor-ring');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+    });
+
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // hover detection
+    document.querySelectorAll('a, button, .btn, .menu-card, .gallery-item, .test-card, .nav-cta').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+    });
+  }
+
+  /* TODAY HOURS */
+  (function() {
+    const today = new Date().getDay();
+    const hoursMap = {
+      0: 'dziś zamknięte',
+      1: '9:30 — 18:00',
+      2: '9:30 — 18:00',
+      3: '9:30 — 18:00',
+      4: '9:30 — 18:00',
+      5: '9:30 — 18:00',
+      6: '12:00 — 18:00'
+    };
+    const todayEl = document.getElementById('today-hours');
+    if (todayEl) todayEl.textContent = hoursMap[today];
+
+    const items = document.querySelectorAll('#hours-list li');
+    items.forEach(li => {
+      if (parseInt(li.dataset.day) === today) li.classList.add('today');
+    });
+  })();
+
+  /* SCROLL REVEAL */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => observer.observe(el));
+
+  /* 3D TILT na karcie about */
+  const aboutCard = document.getElementById('aboutCard');
+  if (aboutCard && window.matchMedia('(hover: hover)').matches) {
+    const aboutWrap = aboutCard.parentElement;
+    aboutWrap.addEventListener('mousemove', (e) => {
+      const rect = aboutWrap.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 16;
+      aboutCard.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+    });
+    aboutWrap.addEventListener('mouseleave', () => {
+      aboutCard.style.transform = 'rotateY(0) rotateX(0)';
+    });
+  }
+
+  /* MAGNETIC BUTTONS */
+  document.querySelectorAll('.btn-primary, .nav-cta').forEach(btn => {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px) translateY(-2px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+
+  /* PARALLAX na float-shape + obrazku hero */
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const stamp = document.querySelector('.float-shape.s1');
+    if (stamp) {
+      stamp.style.transform = `translateY(${scrolled * 0.18}px) rotate(${-15 + scrolled * 0.02}deg)`;
+    }
+    const hero = document.querySelector('.hero');
+    if (hero && scrolled < window.innerHeight) {
+      hero.style.setProperty('--bg-y', `${scrolled * 0.25}px`);
+    }
+  }, { passive: true });
+</script>
+
+</body>
+</html>
